@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Aunty Mercy's Digital Laundry | Fresh & Clean</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #e9f0f5 0%, #d9e2ec 100%);
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+    }
+
+    /* main container */
+    .app-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* header section */
+    .hero {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      border-radius: 2rem;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2rem;
+      color: white;
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand h1 {
+      font-size: 2rem;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand h1 span {
+      font-size: 2.4rem;
+    }
+
+    .brand p {
+      opacity: 0.85;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .stats-badge {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      text-align: center;
+    }
+
+    .stats-badge div:first-child {
+      font-size: 1.9rem;
+      font-weight: 800;
+    }
+
+    .stats-badge div:last-child {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* layout: two columns */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 1.8rem;
+    }
+
+    /* cards style */
+    .card {
+      background: white;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: all 0.2s ease;
+      margin-bottom: 1.8rem;
+    }
+
+    .card-header {
+      background: #f8fafc;
+      padding: 1.2rem 1.8rem;
+      border-bottom: 2px solid #e2e8f0;
+      font-weight: 700;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #0f3b5f;
+    }
+
+    .card-body {
+      padding: 1.5rem 1.8rem;
+    }
+
+    /* form elements */
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #1e293b;
+      font-size: 0.85rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 1rem;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      background: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #2a5298;
+      box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.2);
+    }
+
+    .price-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .price-row .form-group {
+      flex: 1;
+    }
+
+    button {
+      background: #1e3c72;
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 2rem;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    button:hover {
+      background: #0f2b4f;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-outline {
+      background: white;
+      border: 1.5px solid #1e3c72;
+      color: #1e3c72;
+    }
+
+    .btn-outline:hover {
+      background: #eef2ff;
+      transform: none;
+    }
+
+    /* laundry table */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0c4a6e;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .status-pending {
+      background: #fef9c3;
+      color: #854d0e;
+    }
+
+    .status-washing {
+      background: #bae6fd;
+      color: #0369a1;
+    }
+
+    .status-completed {
+      background: #bbf7d0;
+      color: #166534;
+    }
+
+    .action-icons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .action-icons span {
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: 0.1s;
+    }
+
+    .edit-icon:hover { color: #2a5298; transform: scale(1.1);}
+    .delete-icon:hover { color: #dc2626; transform: scale(1.1);}
+
+    .search-bar {
+      margin-bottom: 1.2rem;
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-bar input {
+      flex: 1;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .filter-group select {
+      width: auto;
+      flex: 1;
+    }
+
+    .total-section {
+      margin-top: 1rem;
+      background: #f1f5f9;
+      padding: 0.8rem 1rem;
+      border-radius: 1rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 850px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+      body {
+        padding: 1rem;
+      }
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 2rem;
+      color: #64748b;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="hero">
+    <div class="brand">
+      <h1><span>🧺✨</span> Aunty Mercy's Digital Laundry</h1>
+      <p>Fresh & Clean — professional care for every fabric</p>
+    </div>
+    <div class="stats-badge">
+      <div id="totalOrdersCount">0</div>
+      <div>Active Orders</div>
+    </div>
+  </div>
+
+  <div class="dashboard">
+    <!-- LEFT COLUMN: Order Form + DB summary -->
+    <div>
+      <div class="card">
+        <div class="card-header">
+          📝 New Laundry Order
+        </div>
+        <div class="card-body">
+          <form id="laundryForm">
+            <div class="form-group">
+              <label>👤 Customer Name</label>
+              <input type="text" id="customerName" placeholder="e.g., Mercy Otieno" required>
+            </div>
+            <div class="form-group">
+              <label>📞 Phone Number</label>
+              <input type="tel" id="phone" placeholder="0758831570">
+            </div>
+            <div class="price-row">
+              <div class="form-group">
+                <label>👕 Item Type</label>
+                <select id="itemType">
+                  <option value="Shirt">👔 Shirt</option>
+                  <option value="Trouser">👖 Trouser</option>
+                  <option value="Dress">👗 Dress</option>
+                  <option value="Bed Sheet">🛏️ Bed Sheet</option>
+                  <option value="Towel">🧣 Towel</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>🔢 Quantity</label>
+                <input type="number" id="quantity" min="1" value="1" step="1">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>💰 Price per item (KSH)</label>
+              <input type="number" id="pricePerItem" placeholder="Auto or manual" step="10" value="150">
+            </div>
+            <div class="form-group">
+              <label>📌 Status</label>
+              <select id="orderStatus">
+                <option value="pending">🕒 Pending</option>
+                <option value="washing">💧 Washing</option>
+                <option value="completed">✅ Completed</option>
+              </select>
+            </div>
+            <button type="submit" id="submitBtn">➕ Add Order to Database</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          💰 Quick Stats & Earnings
+        </div>
+        <div class="card-body">
+          <div class="total-section" style="margin-bottom: 10px;">
+            <span>📦 Total Orders:</span>
+            <span id="statTotalOrders">0</span>
+          </div>
+          <div class="total-section" style="margin-bottom: 0;">
+            <span>💰 Total Revenue (KSH):</span>
+            <span id="statTotalRevenue">0</span>
+          </div>
+          <div class="total-section" style="background: #e6f0ff; margin-top: 12px;">
+            <span>✨ Completed Orders:</span>
+            <span id="statCompletedCount">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Laundry Database with search, filter, edit/delete -->
+    <div class="card">
+      <div class="card-header">
+        🗄️ Laundry Database | Manage Orders
+      </div>
+      <div class="card-body">
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="🔍 Search by customer name or phone...">
+        </div>
+        <div class="filter-group">
+          <select id="filterStatus">
+            <option value="all">🏷️ All statuses</option>
+            <option value="pending">🕒 Pending</option>
+            <option value="washing">💧 Washing</option>
+            <option value="completed">✅ Completed</option>
+          </select>
+          <button id="clearFiltersBtn" type="button" class="btn-outline" style="width: auto; padding: 0 16px;">✖️ Clear</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="laundryTable">
+            <thead>
+              <tr><th>ID</th><th>Customer</th><th>Phone</th><th>Item</th><th>Qty</th><th>Unit Price</th><th>Total</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr><td colspan="9" class="empty-msg">✨ No laundry orders yet. Add your first order!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>© 2025 Aunty Mercy's Digital Laundry — Reliable, fresh & digital. All orders stored in browser database.</footer>
+</div>
+
+<script>
+  // ---------- LAUNDRY DATABASE (in-memory array & localStorage persistence) ----------
+  let laundryOrders = [];     // main data store
+  let nextId = 1;
+
+  // Helper: Load from localStorage
+  function loadFromLocalStorage() {
+    const stored = localStorage.getItem('auntyMercyLaundryDB');
+    if(stored) {
+      try {
+        laundryOrders = JSON.parse(stored);
+        if(laundryOrders.length > 0) {
+          nextId = Math.max(...laundryOrders.map(o => o.id)) + 1;
+        } else {
+          nextId = 1;
+        }
+      } catch(e) { console.warn(e); laundryOrders = []; nextId = 1; }
+    } else {
+      // seed some demo data for better experience
+      laundryOrders = [
+        { id: 1, customerName: "Aunty Mercy", phone: "0722123456", itemType: "Shirt", quantity: 3, pricePerItem: 120, status: "completed", totalPrice: 360, createdAt: new Date().toISOString() },
+        { id: 2, customerName: "James Otieno", phone: "0711987654", itemType: "Trouser", quantity: 2, pricePerItem: 200, status: "washing", totalPrice: 400, createdAt: new Date().toISOString() },
+        { id: 3, customerName: "Grace Wanjiku", phone: "0744556677", itemType: "Bed Sheet", quantity: 1, pricePerItem: 350, status: "pending", totalPrice: 350, createdAt: new Date().toISOString() }
+      ];
+      nextId = 4;
+      saveToLocalStorage();
+    }
+  }
+
+  function saveToLocalStorage() {
+    localStorage.setItem('auntyMercyLaundryDB', JSON.stringify(laundryOrders));
+  }
+
+  // CRUD operations
+  function addOrder(orderData) {
+    const newOrder = {
+      id: nextId++,
+      ...orderData,
+      totalPrice: orderData.quantity * orderData.pricePerItem,
+      createdAt: new Date().toISOString()
+    };
+    laundryOrders.push(newOrder);
+    saveToLocalStorage();
+    renderTableAndStats();
+  }
+
+  function updateOrder(id, updatedFields) {
+    const index = laundryOrders.findIndex(order => order.id === id);
+    if(index !== -1) {
+      const oldOrder = laundryOrders[index];
+      const updatedOrder = { ...oldOrder, ...updatedFields };
+      updatedOrder.totalPrice = updatedOrder.quantity * updatedOrder.pricePerItem;
+      laundryOrders[index] = updatedOrder;
+      saveToLocalStorage();
+      renderTableAndStats();
+    }
+  }
+
+  function deleteOrder(id) {
+    laundryOrders = laundryOrders.filter(order => order.id !== id);
+    saveToLocalStorage();
+    renderTableAndStats();
+  }
+
+  // Helper: compute stats
+  function computeStats() {
+    const totalOrders = laundryOrders.length;
+    const totalRevenue = laundryOrders.reduce((sum, order) => sum + order.totalPrice, 0);
+    const completedCount = laundryOrders.filter(o => o.status === 'completed').length;
+    return { totalOrders, totalRevenue, completedCount };
+  }
+
+  // Rendering with search & filter
+  let currentSearchTerm = '';
+  let currentStatusFilter = 'all';
+
+  function renderTableAndStats() {
+    // 1. Filter data based on search + status
+    let filtered = [...laundryOrders];
+    if(currentSearchTerm.trim() !== '') {
+      const term = currentSearchTerm.trim().toLowerCase();
+      filtered = filtered.filter(order => 
+        order.customerName.toLowerCase().includes(term) || 
+        order.phone.includes(term)
+      );
+    }
+    if(currentStatusFilter !== 'all') {
+      filtered = filtered.filter(order => order.status === currentStatusFilter);
+    }
+
+    // 2. render table body
+    const tbody = document.getElementById('tableBody');
+    if(filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="9" class="empty-msg">🧺 No matching laundry orders. Add new order or clear filters.</td></tr>`;
+    } else {
+      tbody.innerHTML = filtered.map(order => {
+        let statusClass = '';
+        let statusText = '';
+        if(order.status === 'pending') { statusClass = 'status-pending'; statusText = 'Pending'; }
+        else if(order.status === 'washing') { statusClass = 'status-washing'; statusText = 'Washing'; }
+        else { statusClass = 'status-completed'; statusText = 'Completed'; }
+        
+        return `<tr>
+          <td>${order.id}</td>
+          <td><strong>${escapeHtml(order.customerName)}</strong></td>
+          <td>${escapeHtml(order.phone)}</td>
+          <td>${order.itemType}</td>
+          <td>${order.quantity}</td>
+          <td>KSH ${order.pricePerItem}</td>
+          <td>KSH ${order.totalPrice}</td>
+          <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+          <td class="action-icons">
+            <span class="edit-icon" data-id="${order.id}" title="Edit Order">✏️</span>
+            <span class="delete-icon" data-id="${order.id}" title="Delete Order">🗑️</span>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    // attach event listeners for edit/delete buttons after DOM update
+    document.querySelectorAll('.edit-icon').forEach(icon => {
+      icon.addEventListener('click', (e) => {
+        const id = parseInt(icon.getAttribute('data-id'));
+        openEditModal(id);
+      });
+    });
+    document.querySelectorAll('.delete-icon').forEach(icon => {
+      icon.addEventListener('click', (e) => {
+        const id = parseInt(icon.getAttribute('data-id'));
+        if(confirm('⚠️ Delete this laundry order permanently?')) {
+          deleteOrder(id);
+        }
+      });
+    });
+
+    // update global stats & header counter
+    const stats = computeStats();
+    document.getElementById('totalOrdersCount').innerText = stats.totalOrders;
+    document.getElementById('statTotalOrders').innerText = stats.totalOrders;
+    document.getElementById('statTotalRevenue').innerText = stats.totalRevenue;
+    document.getElementById('statCompletedCount').innerText = stats.completedCount;
+  }
+
+  // simple XSS protection
+  function escapeHtml(str) {
+    if(!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if(m === '&') return '&amp;';
+      if(m === '<') return '&lt;';
+      if(m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // Edit modal logic (lightweight modal using prompt? but for better UX we use inline dialog)
+  // but we will implement a nice modal using window.confirm? No, we will use a custom inline editable form
+  // To keep it user-friendly and error-free, we use a simple but modern dialog: a side panel? Actually we'll create a hidden modal div.
+  // Build a modal programmatically for editing.
+  function openEditModal(id) {
+    const order = laundryOrders.find(o => o.id === id);
+    if(!order) return;
+
+    // create modal overlay
+    const modalDiv = document.createElement('div');
+    modalDiv.style.position = 'fixed';
+    modalDiv.style.top = '0'; modalDiv.style.left = '0';
+    modalDiv.style.width = '100%'; modalDiv.style.height = '100%';
+    modalDiv.style.backgroundColor = 'rgba(0,0,0,0.6)';
+    modalDiv.style.display = 'flex';
+    modalDiv.style.alignItems = 'center';
+    modalDiv.style.justifyContent = 'center';
+    modalDiv.style.zIndex = '2000';
+    modalDiv.style.backdropFilter = 'blur(3px)';
+    
+    const modalCard = document.createElement('div');
+    modalCard.style.backgroundColor = 'white';
+    modalCard.style.borderRadius = '1.5rem';
+    modalCard.style.maxWidth = '450px';
+    modalCard.style.width = '90%';
+    modalCard.style.padding = '1.8rem';
+    modalCard.style.boxShadow = '0 20px 35px rgba(0,0,0,0.3)';
+    modalCard.innerHTML = `
+      <h3 style="margin-bottom: 1rem; color:#1e3c72;">✏️ Edit Laundry Order #${order.id}</h3>
+      <div class="form-group"><label>Customer Name</label><input id="editName" value="${escapeHtml(order.customerName)}"></div>
+      <div class="form-group"><label>Phone</label><input id="editPhone" value="${escapeHtml(order.phone)}"></div>
+      <div class="form-group"><label>Item Type</label><select id="editItemType">
+        <option ${order.itemType === 'Shirt' ? 'selected' : ''}>Shirt</option>
+        <option ${order.itemType === 'Trouser' ? 'selected' : ''}>Trouser</option>
+        <option ${order.itemType === 'Dress' ? 'selected' : ''}>Dress</option>
+        <option ${order.itemType === 'Bed Sheet' ? 'selected' : ''}>Bed Sheet</option>
+        <option ${order.itemType === 'Towel' ? 'selected' : ''}>Towel</option>
+      </select></div>
+      <div class="form-group"><label>Quantity</label><input id="editQuantity" type="number" min="1" value="${order.quantity}"></div>
+      <div class="form-group"><label>Price per item (KSH)</label><input id="editPrice" type="number" value="${order.pricePerItem}"></div>
+      <div class="form-group"><label>Status</label><select id="editStatus">
+        <option value="pending" ${order.status === 'pending' ? 'selected' : ''}>🕒 Pending</option>
+        <option value="washing" ${order.status === 'washing' ? 'selected' : ''}>💧 Washing</option>
+        <option value="completed" ${order.status === 'completed' ? 'selected' : ''}>✅ Completed</option>
+      </select></div>
+      <div style="display: flex; gap: 12px; margin-top: 1.5rem;">
+        <button id="modalSaveBtn" style="background:#1e3c72;">💾 Save Changes</button>
+        <button id="modalCancelBtn" class="btn-outline" style="background:white;">Cancel</button>
+      </div>
+    `;
+    modalDiv.appendChild(modalCard);
+    document.body.appendChild(modalDiv);
+    
+    const closeModal = () => modalDiv.remove();
+    document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+    document.getElementById('modalSaveBtn').addEventListener('click', () => {
+      const newName = document.getElementById('editName').value.trim();
+      const newPhone = document.getElementById('editPhone').value.trim();
+      const newItem = document.getElementById('editItemType').value;
+      const newQty = parseInt(document.getElementById('editQuantity').value);
+      const newPrice = parseInt(document.getElementById('editPrice').value);
+      const newStatus = document.getElementById('editStatus').value;
+      if(!newName) { alert("Customer name required"); return; }
+      if(isNaN(newQty) || newQty < 1) { alert("Quantity at least 1"); return; }
+      if(isNaN(newPrice) || newPrice < 0) { alert("Valid price required"); return; }
+      updateOrder(id, {
+        customerName: newName,
+        phone: newPhone,
+        itemType: newItem,
+        quantity: newQty,
+        pricePerItem: newPrice,
+        status: newStatus
+      });
+      closeModal();
+    });
+  }
+
+  // Add new order handler
+  document.getElementById('laundryForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const customerName = document.getElementById('customerName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const itemType = document.getElementById('itemType').value;
+    let quantity = parseInt(document.getElementById('quantity').value);
+    let pricePerItem = parseFloat(document.getElementById('pricePerItem').value);
+    const status = document.getElementById('orderStatus').value;
+    
+    if(!customerName) { alert("Please enter customer name"); return; }
+    if(isNaN(quantity) || quantity < 1) quantity = 1;
+    if(isNaN(pricePerItem) || pricePerItem <= 0) pricePerItem = 100;
+    
+    addOrder({
+      customerName: customerName,
+      phone: phone || "N/A",
+      itemType: itemType,
+      quantity: quantity,
+      pricePerItem: pricePerItem,
+      status: status
+    });
+    // reset form fields but keep default price maybe
+    document.getElementById('laundryForm').reset();
+    document.getElementById('quantity').value = 1;
+    document.getElementById('pricePerItem').value = 150;
+    document.getElementById('customerName').focus();
+  });
+
+  // Search & filter bindings
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    currentSearchTerm = e.target.value;
+    renderTableAndStats();
+  });
+  document.getElementById('filterStatus').addEventListener('change', (e) => {
+    currentStatusFilter = e.target.value;
+    renderTableAndStats();
+  });
+  document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('filterStatus').value = 'all';
+    currentSearchTerm = '';
+    currentStatusFilter = 'all';
+    renderTableAndStats();
+  });
+
+  // dynamic price per item suggestion based on item type (nice to have)
+  const itemTypeSelect = document.getElementById('itemType');
+  const priceInput = document.getElementById('pricePerItem');
+  const priceMap = { Shirt: 150, Trouser: 200, Dress: 250, "Bed Sheet": 350, Towel: 100 };
+  itemTypeSelect.addEventListener('change', () => {
+    const selected = itemTypeSelect.value;
+    priceInput.value = priceMap[selected] || 150;
+  });
+  
+  // initial load
+  loadFromLocalStorage();
+  renderTableAndStats();
+</script>
+</body>
+</html>
+```
